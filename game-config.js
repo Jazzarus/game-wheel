@@ -4,17 +4,17 @@ const GAME_CONFIGS = (() => {
     name,
     assetName,
     wheelImageConfig,
-    { selectedByDefault = true, finalArtworkExtension = "jpg" } = {}
+    { selectedByDefault = true, finalArtworkExtension = "jpg", wheelExtension = "webp", wheelFallbackExtension = "jpg", portraitAssetName = assetName, portraitExtension = "png" } = {}
   ) {
     return Object.freeze({
       name,
       selectedByDefault,
       assets: Object.freeze({
         wheel: Object.freeze({
-          primary: `images/${assetName}.webp`,
-          fallback: `images/${assetName}.jpg`,
+          primary: `images/${assetName}.${wheelExtension}`,
+          fallback: `images/${assetName}.${wheelFallbackExtension}`,
         }),
-        portrait: `portraits/${assetName}.png`,
+        portrait: `portraits/${portraitAssetName}.${portraitExtension}`,
         finalArtwork: `images/${assetName}.${finalArtworkExtension}`,
       }),
       wheelImageConfig: Object.freeze({
@@ -219,6 +219,26 @@ const GAME_CONFIGS = (() => {
         offsetY: 330,
         scale: 2.55,
       }),
+      createPoe2Class("Assassin", "assassin", {
+        offsetX: 230,
+        offsetY: 290,
+        scale: 2.05,
+      }, { portraitExtension: "webp" }),
+      createPoe2Class("Infiltrator", "infiltrator", {
+        offsetX: 130,
+        offsetY: 310,
+        scale: 2.05,
+      }, { portraitAssetName: "inflitrator", portraitExtension: "webp" }),
+      createPoe2Class("Knight", "knight", {
+        offsetX: 90,
+        offsetY: 340,
+        scale: 1.8,
+      }, { wheelFallbackExtension: "webp", portraitExtension: "webp", finalArtworkExtension: "webp" }),
+      createPoe2Class("Master At Arms", "master-at-arms", {
+        offsetX: 90,
+        offsetY: 340,
+        scale: 1.4,
+      }, { wheelExtension: "png", wheelFallbackExtension: "png", portraitExtension: "webp", finalArtworkExtension: "png" }),
     ]),
     // poe.ninja league used by "Find Builds" when leagues.json can't be read.
     buildsLeague: "forbiddenrites",
